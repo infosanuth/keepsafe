@@ -15,7 +15,7 @@ const App = () => {
 
         <Route path="/" element={<KeepSafe/>}/>
 
-        <Route path="*" element={<Navigate to="/"/>}/>
+        <Route path="*" element={<Navigate to="/" replace/>}/>
       </Routes>
     </>
   )
