@@ -24,7 +24,28 @@ const Login = ({ mode = "login" }) => {
   };
 
   const handleSubmit = async (e) => {
-    
+    e.preventDefault();
+    setIsLoading(true);
+
+    try {
+      const response = isRegister
+        ? await registerUser(form)
+        : await loginUser(form);
+
+      toast.success(response.message);
+
+      if (isRegister) {
+        navigate("/login");
+      } else {
+        localStorage.setItem("token", response.token);
+        navigate("/dashboard");
+      }
+
+    } catch (error) {
+      toast.error("Something went wrong!");
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
